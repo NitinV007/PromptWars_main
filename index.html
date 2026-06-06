@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CalmSpace | Student Exam Mental Wellness Companion</title>
+  <meta name="description" content="CalmSpace helps students monitor and improve their mental health during board exams, competitive entrance tests, and result seasons.">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300..900&family=Inter:wght@300..800&display=swap" rel="stylesheet">
+  
+  <!-- Theme Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- App Wrapper -->
+  <div class="app-container">
+
+    <!-- Mobile Top Navigation Header -->
+    <header class="mobile-header">
+      <div class="sidebar-logo" style="margin-bottom: 0;">
+        <span class="logo-icon">🧘</span>
+        <span class="logo-text">CalmSpace</span>
+      </div>
+      <div style="display: flex; align-items: center; gap: 12px;">
+        <button id="theme-toggle-mobile" class="menu-toggle" aria-label="Toggle Theme">🌙</button>
+        <button id="sidebar-toggle" class="menu-toggle" aria-label="Toggle Navigation Menu">☰</button>
+      </div>
+    </header>
+
+    <!-- Sidebar Navigation (Responsive) -->
+    <aside id="sidebar-nav" class="sidebar">
+      <div>
+        <div class="sidebar-logo">
+          <span class="logo-icon">🧘</span>
+          <span class="logo-text">CalmSpace</span>
+        </div>
+        
+        <nav>
+          <ul class="sidebar-menu">
+            <li class="menu-item active" data-target="dashboard-view">
+              <button>📊 <span>Dashboard</span></button>
+            </li>
+            <li class="menu-item" data-target="mood-view">
+              <button>📝 <span>Mood Check-In</span></button>
+            </li>
+            <li class="menu-item" data-target="wellness-view">
+              <button>🌿 <span>Wellness Toolbox</span></button>
+            </li>
+            <li class="menu-item" data-target="progress-view">
+              <button>📈 <span>Weekly Progress</span></button>
+            </li>
+            <li class="menu-item" data-target="calendar-view">
+              <button>📅 <span>Exam Calendar</span></button>
+            </li>
+            <li class="menu-item" data-target="resource-view">
+              <button>📚 <span>Resource Hub</span></button>
+            </li>
+            <li class="menu-item" data-target="settings-view">
+              <button>⚙️ <span>Settings</span></button>
+            </li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="user-badge">
+          <div class="user-avatar" id="nav-user-avatar">?</div>
+          <div class="user-info">
+            <span class="user-name" id="nav-user-name">Guest Student</span>
+            <span class="user-exam" id="nav-user-exam">Setting up...</span>
+          </div>
+        </div>
+        <button id="theme-toggle" class="btn btn-secondary" style="padding: 8px 16px; font-size: 0.85rem; width: 100%;">
+          🌙 Switch Theme
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+
+      <!-- ============================================================
+           SECTION: LANDING VIEW
+           ============================================================ -->
+      <section id="landing-view" class="view-section active">
+        <div class="landing-hero">
+          <span class="landing-tagline">Calm in the Chaos</span>
+          <h1 class="landing-title">Your Exam Mental Wellness Companion</h1>
+          <p class="landing-desc">
+            Boards, NEET, JEE, UPSC, and competitive prep can be incredibly stressful. 
+            Track your mood, practice mindful breathing, time your study sessions, and receive compassionate AI support to protect your peace of mind.
+          </p>
+          <button id="btn-start-onboarding" class="btn btn-primary" style="font-size: 1.1rem; padding: 14px 32px;">
+            Start Your Wellness Journey 🧘✨
+          </button>
+        </div>
+
+        <div class="landing-features">
+          <div class="feature-card">
+            <span class="feature-icon">📝</span>
+            <h3>Daily Mood Log</h3>
+            <p>Reflect on your emotions, trace stress levels, and identify study-related triggers.</p>
+          </div>
+          <div class="feature-card">
+            <span class="feature-icon">🌬️</span>
+            <h3>Breathing Exercises</h3>
+            <p>Decompress immediately with visual, rhythm-guided breathing paces (e.g., box breathing).</p>
+          </div>
+          <div class="feature-card">
+            <span class="feature-icon">⏱️</span>
+            <h3>Pomodoro Timer</h3>
+            <p>Maintain peak focus and get structured reminders to relax, stretch, and hydrate.</p>
+          </div>
+          <div class="feature-card">
+            <span class="feature-icon">🤖</span>
+            <h3>ZenBot AI Assistant</h3>
+            <p>Chat with a supportive companion designed to provide evidence-based coping tips.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           SECTION: ONBOARDING FLOW
+           ============================================================ -->
+      <section id="onboarding-view" class="view-section">
+        <div class="onboarding-view">
+          <div class="card onboarding-box">
+            <div class="onboarding-progress-bar">
+              <div id="onboarding-progress" class="onboarding-progress-filled"></div>
+            </div>
+
+            <!-- STEP 1: Name and Target Exam -->
+            <div class="onboarding-step active" id="onboarding-step-1">
+              <h2>Welcome to CalmSpace 🌟</h2>
+              <p>Let's personalize your companion. What should we call you and what are you preparing for?</p>
+              
+              <div class="form-group" style="margin-top: 16px;">
+                <label for="onboarding-name">First Name or Nickname:</label>
+                <input type="text" id="onboarding-name" class="input-control" placeholder="E.g. Aarav, Priya" required>
+              </div>
+
+              <div class="form-group">
+                <label>Target Exam:</label>
+                <div class="onboarding-options-grid">
+                  <div class="option-select-btn" data-value="JEE">
+                    <span class="option-icon">🚀</span>
+                    <span>JEE Main/Adv</span>
+                  </div>
+                  <div class="option-select-btn" data-value="NEET">
+                    <span class="option-icon">🩺</span>
+                    <span>NEET Medical</span>
+                  </div>
+                  <div class="option-select-btn" data-value="Boards">
+                    <span class="option-icon">📝</span>
+                    <span>Board Exams</span>
+                  </div>
+                  <div class="option-select-btn" data-value="UPSC">
+                    <span class="option-icon">🏛️</span>
+                    <span>UPSC Civil Services</span>
+                  </div>
+                  <div class="option-select-btn" data-value="GATE/CAT">
+                    <span class="option-icon">🎓</span>
+                    <span>GATE / CAT</span>
+                  </div>
+                  <div class="option-select-btn" data-value="Other">
+                    <span class="option-icon">📖</span>
+                    <span>Other Exam</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- STEP 2: Wellness Goals -->
+            <div class="onboarding-step" id="onboarding-step-2">
+              <h2>Select Your Wellness Goals 🌿</h2>
+              <p>What would you like to achieve with CalmSpace? Select all that apply.</p>
+              
+              <div class="onboarding-options-grid" style="grid-template-columns: 1fr; margin-top: 16px;">
+                <div class="option-select-btn" data-value="Reduce Exam Anxiety" style="flex-direction: row; justify-content: flex-start; gap: 16px; padding: 12px 20px;">
+                  <span class="option-icon">🧘</span>
+                  <span style="text-align: left;">Reduce anxiety and stress during tests</span>
+                </div>
+                <div class="option-select-btn" data-value="Avoid Study Burnout" style="flex-direction: row; justify-content: flex-start; gap: 16px; padding: 12px 20px;">
+                  <span class="option-icon">🔥</span>
+                  <span style="text-align: left;">Avoid syllabus burnout and keep study fresh</span>
+                </div>
+                <div class="option-select-btn" data-value="Build Consistent Focus" style="flex-direction: row; justify-content: flex-start; gap: 16px; padding: 12px 20px;">
+                  <span class="option-icon">🎯</span>
+                  <span style="text-align: left;">Improve focus and study session structure</span>
+                </div>
+                <div class="option-select-btn" data-value="Get Better Sleep" style="flex-direction: row; justify-content: flex-start; gap: 16px; padding: 12px 20px;">
+                  <span class="option-icon">🌙</span>
+                  <span style="text-align: left;">Improve sleep habits before exam days</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- STEP 3: Baseline Mood -->
+            <div class="onboarding-step" id="onboarding-step-3">
+              <h2>How are you feeling today? 💭</h2>
+              <p>Set a baseline mood to begin tracking your exam wellness journey.</p>
+              
+              <div class="onboarding-options-grid" style="margin-top: 16px;">
+                <div class="option-select-btn" data-value="1">
+                  <span class="option-icon">😔</span>
+                  <strong>Overwhelmed</strong>
+                  <span style="font-size: 0.75rem; color: var(--text-secondary);">Anxious / Burned out</span>
+                </div>
+                <div class="option-select-btn" data-value="2">
+                  <span class="option-icon">😟</span>
+                  <strong>Stressed</strong>
+                  <span style="font-size: 0.75rem; color: var(--text-secondary);">Slightly anxious / Tired</span>
+                </div>
+                <div class="option-select-btn" data-value="3">
+                  <span class="option-icon">😐</span>
+                  <strong>Neutral</strong>
+                  <span style="font-size: 0.75rem; color: var(--text-secondary);">Okay / Getting along</span>
+                </div>
+                <div class="option-select-btn" data-value="5">
+                  <span class="option-icon">😁</span>
+                  <strong>Confident</strong>
+                  <span style="font-size: 0.75rem; color: var(--text-secondary);">Focused / Energetic</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step Navigation Buttons -->
+            <div class="onboarding-navigation">
+              <button id="btn-onboarding-prev" class="btn btn-secondary" style="visibility: hidden;">Back</button>
+              <button id="btn-onboarding-next" class="btn btn-primary">Next</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           SECTION: MAIN DASHBOARD
+           ============================================================ -->
+      <section id="dashboard-view" class="view-section">
+        <!-- Dashboard Hero / Header -->
+        <div class="card dashboard-hero-card">
+          <div class="hero-welcome">
+            <h2 id="dash-greeting">Hello, Student! 👋</h2>
+            <p id="dash-quote" class="hero-quote">"One day at a time. This exam is a single milestone in your long, beautiful life journey."</p>
+          </div>
+          <div class="hero-stats">
+            <div class="streak-counter">
+              <span class="streak-fire">🔥</span>
+              <div>
+                <span class="streak-number" id="dash-streak-val">0</span>
+                <span class="streak-label">Day Streak</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dashboard Grid Widgets -->
+        <div class="dashboard-grid">
+          
+          <!-- Mood Logging Status Widget -->
+          <div class="card widget-card">
+            <div>
+              <div class="card-title">📝 Mood Status</div>
+              <p style="font-size: 0.9rem; margin-top: 8px;">Your latest registered mood check-in:</p>
+              <div class="widget-value" id="dash-mood-val">--</div>
+            </div>
+            <button class="btn btn-primary widget-action" id="dash-btn-checkin">Check In Now</button>
+          </div>
+
+          <!-- Wellness Quick Access -->
+          <div class="card widget-card">
+            <div>
+              <div class="card-title">🌬️ Mindful Break</div>
+              <p style="font-size: 0.9rem; margin-top: 8px;">Take a moment to calm down, reduce heart rate, and clear exam anxiety.</p>
+              <div style="display: flex; gap: 8px; align-items: center; margin: 16px 0;">
+                <span style="font-size: 2rem;">🧘</span>
+                <div>
+                  <strong style="display: block; font-size: 0.95rem;">Breathing Pacer</strong>
+                  <span class="widget-sub">4-7-8 Box Breathing</span>
+                </div>
+              </div>
+            </div>
+            <button class="btn btn-teal widget-action" id="dash-btn-breathe">Start Breathing</button>
+          </div>
+
+          <!-- Study Planner Summary Countdown -->
+          <div class="card widget-card">
+            <div>
+              <div class="card-title">📅 Exam Countdown</div>
+              <p style="font-size: 0.9rem; margin-top: 8px;" id="dash-countdown-title">Your next big academic target:</p>
+              <div class="widget-value" id="dash-countdown-val" style="color: var(--accent-amber);">--</div>
+              <span class="widget-sub" id="dash-countdown-subtitle">Days remaining</span>
+            </div>
+            <button class="btn btn-secondary widget-action" id="dash-btn-calendar">View Exam Calendar</button>
+          </div>
+
+          <!-- Daily Focus Goals -->
+          <div class="card" style="grid-column: span 2;">
+            <div class="card-header" style="margin-bottom: 16px;">
+              <h3 class="card-title">🎯 Your Daily Focus Timer</h3>
+              <span id="dash-timer-state" style="font-size: 0.85rem; color: var(--accent-emerald); font-weight: 600;">Ready to study</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
+              <div>
+                <p style="font-size: 0.95rem; font-weight: 500; color: var(--text-primary);">Tackle your prep in structured segments</p>
+                <p style="font-size: 0.85rem; max-width: 400px; margin-top: 4px;">We recommend the 50-minute study / 10-minute break cycle for long revisions.</p>
+              </div>
+              <div style="display: flex; align-items: center; gap: 24px;">
+                <span id="dash-timer-clock" style="font-size: 2.2rem; font-weight: 800; font-family: monospace; color: var(--primary);">25:00</span>
+                <button class="btn btn-primary" id="dash-btn-timer-toggle">Start Focus</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Helplines Shortcut Widget -->
+          <div class="card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div>
+              <h3 class="card-title" style="color: var(--accent-rose);">☎️ Immediate Support</h3>
+              <p style="font-size: 0.85rem; margin-top: 8px;">Feeling completely overwhelmed, panicking, or need to speak with a professional counselor right now?</p>
+              <div style="margin: 12px 0;">
+                <strong>Tele-MANAS (Govt of India):</strong>
+                <a href="tel:14416" style="display: block; font-size: 1.2rem; color: var(--accent-rose); font-weight: 800; margin-top: 4px;">14416</a>
+              </div>
+            </div>
+            <button class="btn btn-danger widget-action" id="dash-btn-helplines">All Helplines</button>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ============================================================
+           SECTION: MOOD LOG & JOURNAL
+           ============================================================ -->
+      <section id="mood-view" class="view-section">
+        <div class="mood-view-container">
+          
+          <!-- Left Column: Check-in form -->
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">📝 Register Your Mood</h2>
+            </div>
+            
+            <form id="mood-log-form" onsubmit="return false;">
+              <!-- Mood Emojis selector -->
+              <div class="form-group">
+                <label>How is your overall emotional state right now?</label>
+                <div class="mood-select-row">
+                  <div class="mood-btn" data-value="1">
+                    <span class="mood-emoji">😔</span>
+                    <span class="mood-name">Awful</span>
+                  </div>
+                  <div class="mood-btn" data-value="2">
+                    <span class="mood-emoji">😟</span>
+                    <span class="mood-name">Anxious</span>
+                  </div>
+                  <div class="mood-btn" data-value="3">
+                    <span class="mood-emoji">😐</span>
+                    <span class="mood-name">Neutral</span>
+                  </div>
+                  <div class="mood-btn" data-value="4">
+                    <span class="mood-emoji">🙂</span>
+                    <span class="mood-name">Hopeful</span>
+                  </div>
+                  <div class="mood-btn" data-value="5">
+                    <span class="mood-emoji">😁</span>
+                    <span class="mood-name">Excellent</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Stress Intensity Slider -->
+              <div class="form-group">
+                <label for="stress-range">Stress / Burnout Intensity (1 to 10):</label>
+                <div class="slider-group">
+                  <input type="range" id="stress-range" class="range-slider" min="1" max="10" value="3">
+                  <div class="slider-labels">
+                    <span>Minimal</span>
+                    <span>Moderate</span>
+                    <span>Extreme Burnout</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Sleep Hours -->
+              <div class="form-group">
+                <label for="sleep-hours">Sleep last night (hours):</label>
+                <input type="number" id="sleep-hours" class="input-control" min="0" max="24" value="7" step="0.5" style="max-width: 120px;">
+              </div>
+
+              <!-- Stress Triggers Checkboxes -->
+              <div class="form-group">
+                <label>What's causing you pressure today? (Select all that apply)</label>
+                <div class="trigger-grid">
+                  <div class="trigger-chip" data-value="Mock Tests">Mock Tests 📝</div>
+                  <div class="trigger-chip" data-value="Syllabus Load">Syllabus Load 📚</div>
+                  <div class="trigger-chip" data-value="Lack of Sleep">Lack of Sleep 😴</div>
+                  <div class="trigger-chip" data-value="Peer Pressure">Peer Pressure 👥</div>
+                  <div class="trigger-chip" data-value="Parent Expectations">Expectations 🏠</div>
+                  <div class="trigger-chip" data-value="Self Doubt">Self Doubt 🧠</div>
+                  <div class="trigger-chip" data-value="Exam Date Uncertainty">Dates/Schedule 📅</div>
+                </div>
+              </div>
+
+              <button class="btn btn-primary" id="btn-save-mood" style="width: 100%;">Save Daily Log 💾</button>
+            </form>
+          </div>
+
+          <!-- Right Column: Journal & Writing Prompt -->
+          <div class="card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div>
+              <div class="card-header">
+                <h2 class="card-title">📓 Personal Gratitude & Reflection Journal</h2>
+              </div>
+              <p style="font-size: 0.9rem; margin-bottom: 16px;">Writing down your thoughts helps discharge stress from your amygdala, allowing clear logical thinking during study sessions.</p>
+              
+              <!-- Dynamic Journal Prompt -->
+              <div class="journal-prompt-box">
+                <div>
+                  <span class="widget-sub" style="text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700; color: var(--accent-teal);">Today's Prompt</span>
+                  <div class="journal-prompt-text" id="journal-prompt-display">What is one small concept or topic you successfully understood today?</div>
+                </div>
+                <button class="btn btn-secondary" id="btn-new-prompt" style="padding: 8px;" title="Get new prompt">🔄</button>
+              </div>
+
+              <div class="form-group">
+                <label for="journal-entry">Write your reflection here:</label>
+                <textarea id="journal-entry" class="input-control" rows="8" placeholder="Start writing freely..." style="resize: none;"></textarea>
+              </div>
+            </div>
+
+            <span id="mood-log-success" style="color: var(--accent-emerald); font-size: 0.9rem; text-align: center; display: block; margin-top: 10px; font-weight: 600;" class="view-section">Daily log saved successfully! 🔥</span>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ============================================================
+           SECTION: WELLNESS TOOLBOX
+           ============================================================ -->
+      <section id="wellness-view" class="view-section">
+        <div class="wellness-container">
+          
+          <!-- Left Column: Breathing guide -->
+          <div class="card breathing-box" id="breath-container">
+            <h2 class="card-title" style="margin-bottom: 12px; align-self: flex-start;">🌬️ Mindful Breathing Pacer</h2>
+            <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 24px; align-self: flex-start;">
+              Reduce instant anxiety and bring your nervous system back into balance. Try to follow the circle rhythm.
+            </p>
+
+            <!-- Breathing circle -->
+            <div class="breathing-circle-outer">
+              <div class="breathing-circle-inner" id="breathing-node">
+                <span class="breathing-text" id="breathing-label">Ready</span>
+              </div>
+            </div>
+
+            <!-- Breathing Controls -->
+            <div class="form-group" style="width: 100%; margin-bottom: 24px;">
+              <label for="breathing-pattern">Select Breathing Rhythm:</label>
+              <select id="breathing-pattern" class="input-control">
+                <option value="box">Box Breathing (4s Inhale, 4s Hold, 4s Exhale, 4s Hold) - Focus</option>
+                <option value="478">Relaxation Breathing (4s Inhale, 7s Hold, 8s Exhale) - Calming</option>
+                <option value="equal">Equal Breathing (4s Inhale, 4s Exhale) - Simple</option>
+              </select>
+            </div>
+
+            <div class="breathing-controls">
+              <button class="btn btn-primary" id="btn-breath-start">Start Session</button>
+              <button class="btn btn-secondary" id="btn-breath-stop" style="display: none;">Stop Session</button>
+            </div>
+          </div>
+
+          <!-- Right Column: Focus Timer -->
+          <div class="card timer-widget">
+            <h2 class="card-title" style="margin-bottom: 8px; align-self: flex-start;">⏱️ Study & Rest Timer</h2>
+            <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 24px; align-self: flex-start;">
+              Divide your exam prep into manageable sprints. Focus completely during study time, and step away from screens during breaks.
+            </p>
+
+            <div class="timer-circle-wrap">
+              <svg class="timer-circle-svg" viewBox="0 0 220 220">
+                <circle class="timer-bg-circle" cx="110" cy="110" r="100"></circle>
+                <circle id="timer-progress" class="timer-progress-circle" cx="110" cy="110" r="100"></circle>
+              </svg>
+              <div class="timer-display">
+                <span class="timer-time" id="timer-time-display">25:00</span>
+                <span class="timer-label" id="timer-mode-label">STUDY TIME</span>
+              </div>
+            </div>
+
+            <div style="display: flex; gap: 12px; margin-bottom: 24px; width: 100%;">
+              <div style="flex: 1;">
+                <label style="font-size: 0.8rem; color: var(--text-muted); font-weight: 600;">Study Limit (min):</label>
+                <input type="number" id="timer-study-dur" class="input-control" value="25" min="1" max="120" style="width: 100%; text-align: center; margin-top: 4px;">
+              </div>
+              <div style="flex: 1;">
+                <label style="font-size: 0.8rem; color: var(--text-muted); font-weight: 600;">Break Limit (min):</label>
+                <input type="number" id="timer-break-dur" class="input-control" value="5" min="1" max="60" style="width: 100%; text-align: center; margin-top: 4px;">
+              </div>
+            </div>
+
+            <div class="timer-controls">
+              <button class="btn btn-primary" id="btn-timer-start">Start</button>
+              <button class="btn btn-secondary" id="btn-timer-pause" style="display: none;">Pause</button>
+              <button class="btn btn-secondary" id="btn-timer-reset">Reset</button>
+            </div>
+            
+            <audio id="timer-alert-sound" src="https://assets.mixkit.co/active_storage/sfx/2869/2869-500.wav" preload="auto"></audio>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ============================================================
+           SECTION: WEEKLY PROGRESS & CHARTS
+           ============================================================ -->
+      <section id="progress-view" class="view-section">
+        <div class="progress-container">
+          
+          <!-- Left Column: Mood line chart -->
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">📈 Mood & Stress History (Last 7 Logs)</h2>
+            </div>
+            <p style="font-size: 0.9rem;">Visualizing your emotional baseline reveals trends. A consistent streak means you're building resilient reflection habits.</p>
+            
+            <div class="chart-wrapper">
+              <!-- Custom Responsive SVG Chart Area -->
+              <svg id="mood-chart" class="svg-chart" viewBox="0 0 600 300" preserveAspectRatio="none">
+                <defs>
+                  <linearGradient id="chart-gradient" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="var(--primary)" stop-opacity="0.3"></stop>
+                    <stop offset="100%" stop-color="var(--primary)" stop-opacity="0.0"></stop>
+                  </linearGradient>
+                </defs>
+                <!-- Grid Lines and Graph path injected dynamically via JS -->
+              </svg>
+            </div>
+          </div>
+
+          <!-- Right Column: Trigger Stats and Highlights -->
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">⚠️ Frequent Pressure Triggers</h2>
+            </div>
+            <p style="font-size: 0.85rem;">Identify what factors cause you the most stress so you can address them consciously.</p>
+            
+            <div class="trigger-stats-list" id="trigger-stats-container">
+              <!-- Dynamically populated trigger frequencies -->
+              <p style="font-size: 0.9rem; color: var(--text-muted); font-style: italic; text-align: center; margin-top: 32px;">No triggers logged yet. Keep tracking!</p>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ============================================================
+           SECTION: EXAM CALENDAR
+           ============================================================ -->
+      <section id="calendar-view" class="view-section">
+        <div class="card-header">
+          <h2>📅 Target Exam Countdowns & Dates</h2>
+        </div>
+        <p style="font-size: 0.95rem; margin-top: -16px; margin-bottom: 8px;">Stay organized without stressing. Check countdowns and quickly calm your mind if a date feels intimidating.</p>
+
+        <div class="exam-calendar-grid" id="exam-cards-container">
+          <!-- Exam countdown cards dynamically rendered here -->
+        </div>
+      </section>
+
+      <!-- ============================================================
+           SECTION: RESOURCE HUB & HELPLINES
+           ============================================================ -->
+      <section id="resource-view" class="view-section">
+        <div class="card">
+          <div class="resource-tabs-nav">
+            <button class="resource-tab-btn active" data-tab="articles-tab">Coping Articles</button>
+            <button class="resource-tab-btn" data-tab="pmr-tab">PMR Exercise (Muscle Relaxation)</button>
+            <button class="resource-tab-btn" data-tab="helplines-tab">Professional Helplines</button>
+          </div>
+
+          <!-- TAB CONTENT: ARTICLES -->
+          <div class="resource-tab-pane active" id="articles-tab">
+            <div class="articles-grid">
+              
+              <div class="article-card">
+                <div class="article-content">
+                  <span class="article-category">Exam Anxiety</span>
+                  <h3 class="article-title">Handling Anxiety During Mock Tests</h3>
+                  <p class="article-excerpt">Learn how to counter blank-outs, handle difficult questions, and use the 3-3-3 rule to ground your physical stress symptoms during tests.</p>
+                </div>
+                <div class="article-footer">
+                  <button class="btn btn-secondary btn-link" onclick="alert('Anxiety Tips:\n\n1. Stop and take 3 deep breaths.\n2. Look around and name 3 things you see, 3 sounds you hear, and move 3 body parts (hands, ankles, shoulders).\n3. Remember: a single question does not dictate your score. Skip it and return later.')">Read Quick Tips 📖</button>
+                </div>
+              </div>
+
+              <div class="article-card">
+                <div class="article-content">
+                  <span class="article-category">Burnout Avoidance</span>
+                  <h3 class="article-title">The Danger of Syllabus Overload</h3>
+                  <p class="article-excerpt">How to set realistic daily targets. Studying 14 hours straight leads to cognitive saturation. Discover why 8 focused hours is superior.</p>
+                </div>
+                <div class="article-footer">
+                  <button class="btn btn-secondary btn-link" onclick="alert('Burnout Prevention:\n\n- Space your studying (Active Recall + Spaced Repetition).\n- Keep a hard stop time for study (e.g. 9:00 PM) to allow your mind to enter default-mode network rest.\n- Incorporate light physical movement every evening.')">Read Quick Tips 📖</button>
+                </div>
+              </div>
+
+              <div class="article-card">
+                <div class="article-content">
+                  <span class="article-category">Sleep Hygiene</span>
+                  <h3 class="article-title">Sleep Prep Before Exam Days</h3>
+                  <p class="article-excerpt">Staying up late the night before an exam damages recall. Learn sleep hygiene habits that help secure deep restorative REM sleep.</p>
+                </div>
+                <div class="article-footer">
+                  <button class="btn btn-secondary btn-link" onclick="alert('Sleep Hygiene Guidelines:\n\n- Discontinue screens 45 minutes before sleep.\n- Dim the room lighting.\n- Do a brain-dump journal entry (write down everything you must do tomorrow) to empty your cognitive load.')">Read Quick Tips 📖</button>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- TAB CONTENT: PMR -->
+          <div class="resource-tab-pane" id="pmr-tab" style="display: none;">
+            <h3>🧘 Progressive Muscle Relaxation (PMR)</h3>
+            <p style="margin-bottom: 24px;">PMR is an evidence-based technique where you tense and then release muscle groups. It is highly effective for resetting structural physical stress.</p>
+            
+            <div class="pmr-steps-list">
+              <div class="pmr-step-item">
+                <div class="pmr-step-num">1</div>
+                <div>
+                  <strong>Deep Initial Breath:</strong>
+                  <p>Sit or lie down. Close your eyes. Take a deep belly breath and feel your lungs expand fully. Exhale slowly.</p>
+                </div>
+              </div>
+              <div class="pmr-step-item">
+                <div class="pmr-step-num">2</div>
+                <div>
+                  <strong>Tense and Relax Forearms:</strong>
+                  <p>Make tight fists with both hands. Hold for 5 seconds. Feel the tension. Now, release and let your hands go loose. Feel the release of stress.</p>
+                </div>
+              </div>
+              <div class="pmr-step-item">
+                <div class="pmr-step-num">3</div>
+                <div>
+                  <strong>Shoulder Shrugs:</strong>
+                  <p>Raise your shoulders up towards your ears. Hold tightly for 5 seconds. Release, allowing your shoulders to drop fully. Feel the heavy relaxation.</p>
+                </div>
+              </div>
+              <div class="pmr-step-item">
+                <div class="pmr-step-num">4</div>
+                <div>
+                  <strong>Jaw and Facial Muscles:</strong>
+                  <p>Clench your teeth and squeeze your eyes closed. Hold for 5 seconds. Release, letting your mouth hang slightly open and facial muscles soften.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB CONTENT: HELPLINES -->
+          <div class="resource-tab-pane" id="helplines-tab" style="display: none;">
+            <h3 style="color: var(--accent-rose); margin-bottom: 16px;">☎️ Professional Wellness Helplines</h3>
+            <p style="margin-bottom: 24px;">If you are experiencing severe stress, depression, or self-harm thoughts, please reach out. Experienced counselors are ready to support you for free.</p>
+            
+            <div class="helplines-container">
+              <div class="helpline-card">
+                <div>
+                  <strong>Tele-MANAS</strong>
+                  <p style="font-size: 0.8rem; margin-top: 4px;">National Tele-Mental Health Programme (Govt of India)</p>
+                  <span class="helpline-num">14416</span>
+                </div>
+                <a href="tel:14416" class="btn btn-danger" style="width: 100%;">Call Now</a>
+              </div>
+
+              <div class="helpline-card" style="border-left-color: var(--primary);">
+                <div>
+                  <strong>Kiran Helpline</strong>
+                  <p style="font-size: 0.8rem; margin-top: 4px;">Mental Health Helpline by Govt of India</p>
+                  <span class="helpline-num" style="color: var(--primary);">1800-599-0019</span>
+                </div>
+                <a href="tel:18005990019" class="btn btn-secondary" style="width: 100%;">Call Now</a>
+              </div>
+
+              <div class="helpline-card" style="border-left-color: var(--accent-teal);">
+                <div>
+                  <strong>Vandrevala Foundation</strong>
+                  <p style="font-size: 0.8rem; margin-top: 4px;">24/7 Crisis mental support & counseling</p>
+                  <span class="helpline-num" style="color: var(--accent-teal);">+91 9999 666 555</span>
+                </div>
+                <a href="tel:+919999666555" class="btn btn-secondary" style="width: 100%;">Call Now</a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ============================================================
+           SECTION: SETTINGS
+           ============================================================ -->
+      <section id="settings-view" class="view-section">
+        <div class="card" style="max-width: 600px;">
+          <div class="card-header">
+            <h2>⚙️ CalmSpace Configuration</h2>
+          </div>
+          
+          <div class="form-group">
+            <label for="settings-name">Edit Nickname:</label>
+            <input type="text" id="settings-name" class="input-control">
+          </div>
+
+          <div class="form-group">
+            <label for="settings-exam">Target Exam:</label>
+            <select id="settings-exam" class="input-control">
+              <option value="JEE">JEE Main & Advanced</option>
+              <option value="NEET">NEET Medical entrance</option>
+              <option value="Boards">CBSE / ICSE Board Exams</option>
+              <option value="UPSC">UPSC Civil Services</option>
+              <option value="GATE/CAT">GATE or CAT exams</option>
+              <option value="Other">Other exams</option>
+            </select>
+          </div>
+
+          <div class="form-group" style="margin-top: 24px; border-top: 1px dashed var(--border-glass); padding-top: 20px;">
+            <label for="settings-gemini-key">🔑 Gemini API Key (Optional):</label>
+            <input type="password" id="settings-gemini-key" class="input-control" placeholder="AI Chatbot will run locally unless key is entered">
+            <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 4px;">
+              Your key is saved locally in your own browser's LocalStorage and sent directly to Google's API servers.
+            </p>
+          </div>
+
+          <div style="display: flex; gap: 12px; margin-top: 32px;">
+            <button class="btn btn-primary" id="btn-save-settings">Save Settings</button>
+            <button class="btn btn-danger" id="btn-reset-data">Reset All Data ⚠️</button>
+          </div>
+
+          <span id="settings-status" style="color: var(--accent-emerald); display: block; margin-top: 16px; font-weight: 600; text-align: center;" class="view-section">Settings saved!</span>
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+
+  <!-- AI SUPPORT CHATBOT DRAWER (Bottom-Right) -->
+  <div class="chat-drawer">
+    <!-- Bubble Trigger button -->
+    <button class="chat-trigger" id="chat-trigger-btn" title="Chat with ZenBot AI">💬</button>
+    
+    <!-- Chat window board -->
+    <div class="chat-board" id="chat-board">
+      <div class="chat-header">
+        <div class="chat-mascot-area">
+          <span class="chat-avatar">🤖</span>
+          <div class="chat-info">
+            <h4>ZenBot AI</h4>
+            <span id="chat-mode-label">Wellness Counselor</span>
+          </div>
+        </div>
+        <button class="chat-close-btn" id="chat-close-btn">&times;</button>
+      </div>
+
+      <!-- Messages display list -->
+      <div class="chat-messages" id="chat-messages-box">
+        <div class="chat-msg bot">
+          Hello! I am ZenBot, your CalmSpace assistant. If exam pressure is building up or you want advice on focus or sleep, talk to me. 🌿
+        </div>
+      </div>
+
+      <!-- Suggestion chips list -->
+      <div class="chat-chips">
+        <button class="chat-chip" data-msg="I am feeling extremely stressed about my syllabus.">Syllabus Stress 📚</button>
+        <button class="chat-chip" data-msg="I cannot sleep at night thinking about results.">Trouble Sleeping 😴</button>
+        <button class="chat-chip" data-msg="Give me a quick 1-minute calming exercise.">Quick Exercise 🧘</button>
+      </div>
+
+      <!-- Chat footer input form -->
+      <div class="chat-footer">
+        <input type="text" id="chat-user-input" class="chat-input" placeholder="Type a message...">
+        <button class="chat-send-btn" id="chat-btn-send">Send</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CRISIS helpline MODAL OVERLAY -->
+  <div class="modal-overlay" id="crisis-modal">
+    <div class="crisis-card">
+      <span class="crisis-icon">🚨</span>
+      <h2>You Are Not Alone</h2>
+      <p>
+        ZenBot noticed you might be dealing with intense overwhelm or distress. Your life and mental health are incredibly valuable. Please connect with someone who can listen and support you.
+      </p>
+      
+      <div class="crisis-btn-container">
+        <div style="background: rgba(255,255,255,0.05); padding: 16px; border-radius: var(--border-radius-sm); border: 1px solid var(--accent-rose);">
+          <strong style="display: block; color: var(--accent-rose); font-size: 1.1rem; margin-bottom: 4px;">Tele-MANAS Counseling</strong>
+          <span style="font-size: 0.8rem; display: block; margin-bottom: 12px; color: var(--text-secondary);">Govt mental wellness initiative. 24/7, free, confidential.</span>
+          <a href="tel:14416" class="btn btn-danger" style="width: 100%;">Call 14416</a>
+        </div>
+        
+        <div style="background: rgba(255,255,255,0.05); padding: 16px; border-radius: var(--border-radius-sm); border: 1px solid var(--border-glass);">
+          <strong style="display: block; color: var(--text-primary); font-size: 1rem; margin-bottom: 4px;">AASRA Suicide Prevention</strong>
+          <span style="font-size: 0.8rem; display: block; margin-bottom: 12px; color: var(--text-secondary);">Empathetic listening and support.</span>
+          <a href="tel:+919820466726" class="btn btn-secondary" style="width: 100%;">Call +91-9820466726</a>
+        </div>
+
+        <button class="btn btn-link" id="crisis-modal-close" style="margin-top: 12px; color: var(--text-muted);">Close this warning</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- App Main Scripts -->
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "name": "calmspace-student-tracker",
+  "version": "1.0.0",
+  "description": "CalmSpace: Student Mental Wellness Tracker & AI Counselor",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx -y http-server . -p 3005 -o",
+    "dev": "npx -y http-server . -p 3005 -o"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}
